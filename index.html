@@ -79,6 +79,44 @@ path.nodata{fill:#ecebe8;cursor:default}
 .shl{display:flex;align-items:center;gap:6px;font-size:13px;margin:4px 0}
 path.shield{fill:none;stroke:#1a1a1a;stroke-width:1.3;stroke-dasharray:3 2;pointer-events:none}
 .ms{font-weight:700}
+html{scroll-behavior:smooth}
+#platform{scroll-margin-top:58px}
+nav.top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:12px 28px;background:rgba(250,249,247,.96);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:16px}
+.openbtn{font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--ink);border-radius:6px;padding:8px 14px}
+.openbtn:hover{background:var(--ink);color:#fff}
+.sec{min-height:calc(100vh - 56px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;max-width:1240px;margin:0 auto;padding:48px 40px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.eye{font-size:12.5px;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.sec h1,.sec h2{font-size:clamp(30px,3.6vw,46px);line-height:1.07;margin:0 0 16px;font-weight:800;letter-spacing:-.01em}
+.sec h2{font-size:clamp(26px,3vw,38px)}
+.sec h1 em,.sec h2 em{font-style:normal;color:var(--cm)}
+.sec .lead{font-size:18px;line-height:1.55;margin:0 0 14px}
+.sec .txt{font-size:16px;line-height:1.6;margin:0 0 14px;color:#333}
+.sec a.go{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.fig{background:#f1efeb;border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+.fig h4{margin:0;font-size:16px}
+.fig .fs{font-size:13px;color:var(--muted);margin:2px 0 14px}
+.fig .src{font-size:11.5px;color:var(--muted);margin-top:14px}
+.inner{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 18px}
+.row4{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row4:first-child{border-top:0}
+.row4 .l{font-size:12px;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.row4 b{display:block;font-size:15.5px}
+.row4 span{font-size:13px;color:var(--muted)}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.hb .tr{background:#e4e0da;border-radius:3px;height:18px;overflow:hidden;display:flex}
+.hb .tr i{display:block;height:100%}
+.hb .v{font-weight:700;text-align:right}
+.hatch{background:repeating-linear-gradient(45deg,#8BA5C6 0 4px,#d6dfeb 4px 8px)}
+.sk{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}
+.fl{list-style:none;margin:0;padding:0}
+.fl li{padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.fl li:first-child{border-top:0}
+.fl li b{display:block;font-size:14.5px}
+.fl button{font:inherit;border:0;background:none;padding:0;text-align:left;cursor:pointer;width:100%}
+.fl button:hover b{text-decoration:underline}
+@media (max-width:900px){.sec{grid-template-columns:1fr;gap:24px;padding:36px 18px;min-height:auto}.row4{grid-template-columns:110px minmax(0,1fr)}.hb{grid-template-columns:110px minmax(0,1fr) 60px}}
 footer{font-size:11.5px;color:var(--muted);padding:10px 28px 18px;border-top:1px solid var(--line);line-height:1.5}
 #tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #ccc;border-radius:4px;padding:4px 8px;font-size:12px;display:none;box-shadow:0 2px 6px rgba(0,0,0,.1)}
 button.act{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
@@ -86,11 +124,12 @@ button.act{font:inherit;font-size:12px;border:1px solid var(--line);background:#
 </style>
 </head>
 <body>
-<header>
+<nav class="top"><span class="brand">US actions in Latin American value chains</span><a class="openbtn" href="#platform">Open the map</a></nav>
+<main id="story"></main>
+<header id="platform">
 <h1>US government actions on strategic value chains in Latin America, 2025 to 2026</h1>
 <p class="sub">Click a country to filter. All recorded actions are listed on the right, newest first.</p>
 <p class="def"><b>What counts as an action:</b> one dated, documented decision by a US federal body that uses a policy instrument on a Latin American country, firm or project in critical minerals, oil and gas, semiconductors and AI, or clean energy technology. Speeches, visits, calls and host-government laws are not actions and are not included. Tools: finance (loans, equity, warrants, grants, stockpile purchases, letters of interest, term sheets), frameworks and agreements (MOUs, declarations, trade agreements, bloc membership), sanctions, licenses and interdiction, and tariffs and pressure. Actions are counted at every stage, from proposed to disbursed; each card shows its status. One project can generate several actions.</p>
-<details class="intro" open><summary>The anti-Global Green New Deal: how to read this map</summary><div class="ib" id="intro"></div></details>
 </header>
 <div class="controls" id="controls"></div>
 <div class="wrap">
@@ -197,7 +236,7 @@ function summary(rows){
   const fin=rows.filter(r=>r.count_in_total==="yes"&&r.amount_usd_m).reduce((a,r)=>a+(+r.amount_usd_m),0);
   const bar=Object.keys(PAL).filter(k=>by[k]).map(k=>`<span title="${k}: ${by[k]}" style="width:${by[k]/rows.length*100}%;background:${PAL[k]}"></span>`).join("");
   const keyl=Object.keys(PAL).filter(k=>by[k]).map(k=>`<span style="margin-right:12px"><span class="dot" style="background:${PAL[k]}"></span> ${k} ${by[k]}</span>`).join("");
-  return `<div class="stats"><div class="stat"><b>${rows.length}</b><span>actions</span></div><div class="stat"><b>${fin?"$"+(fin>=1000?(fin/1000).toFixed(2)+"B":fin.toLocaleString()+"M"):"none"}</b><span>firm US project finance</span></div>${(()=>{const nb=rows.filter(r=>r.money_status==="Nonbinding").reduce((a,r)=>a+(+r.amount_usd_m||0),0);const un=rows.filter(r=>r.money_status==="Amount not disclosed").length;return (nb?`<div class="stat"><b>${money(nb)}</b><span>nonbinding letters and term sheets</span></div>`:"")+(un?`<div class="stat"><b>${un}</b><span>stake${un>1?"s":""} with no disclosed amount</span></div>`:"")})()}</div>
+  return `<div class="stats"><div class="stat"><b>${rows.length}</b><span>actions</span></div><div class="stat"><b>${fin?"$"+(fin>=1000?(fin/1000).toFixed(2)+"B":fin.toLocaleString()+"M"):"none"}</b><span>firm US project finance</span></div>${(()=>{const nb=rows.filter(r=>r.money_status==="Nonbinding").reduce((a,r)=>a+(+r.amount_usd_m||0),0);const un=rows.filter(r=>r.money_status==="Amount not disclosed").length;return (nb?`<div class="stat"><b>${money(nb)}</b><span>nonbinding letters and term sheets</span></div>`:"")+(un?`<div class="stat"><b>${un}</b><span>deal${un>1?"s":""} with no disclosed amount</span></div>`:"")})()}</div>
   <div class="bar">${bar}</div><div style="font-size:12px;color:var(--muted);margin:-6px 0 12px">${keyl}</div>`}
 function renderPanel(){
   const P=document.getElementById("panel");
@@ -237,31 +276,95 @@ function controls(){
   C.querySelector("#q").oninput=e=>{state.q=e.target.value.trim();draw();renderPanel()};
 }
 function intro(){
+  const isC=r=>r.country_group!=="Multiple or regional"&&r.country_group!=="Caribbean (multiple)";
   const fin=DATA.filter(r=>r.money_status==="Firm");const ft=fin.reduce((a,r)=>a+(+r.amount_usd_m),0);
+  const sum=f=>DATA.filter(f).reduce((a,r)=>a+(+r.amount_usd_m||0),0);
   const def=fin.filter(r=>r.funder.startsWith("Defense")).reduce((a,r)=>a+(+r.amount_usd_m),0);
   const sv=fin.filter(r=>/Serra Verde/.test(r.counterparty+r.project_asset+r.title)).reduce((a,r)=>a+(+r.amount_usd_m),0);
-  const nb=DATA.filter(r=>r.money_status==="Nonbinding").reduce((a,r)=>a+(+r.amount_usd_m),0);
-  const ceil=DATA.filter(r=>r.money_status==="Framework ceiling").reduce((a,r)=>a+(+r.amount_usd_m),0);
-  const un=DATA.filter(r=>r.money_status==="Amount not disclosed").length;
-  const coer=DATA.filter(r=>r.instrument_group==="Sanctions, licenses, interdiction"||r.instrument_group==="Tariffs and pressure").length;
+  const nb=sum(r=>r.money_status==="Nonbinding"), ceil=sum(r=>r.money_status==="Framework ceiling");
+  const un=DATA.filter(r=>r.money_status==="Amount not disclosed");
+  const coerG=["Sanctions, licenses, interdiction","Tariffs and pressure"];
+  const coer=DATA.filter(r=>coerG.includes(r.instrument_group)).length;
   const og=DATA.filter(r=>r.chain_group==="Oil and gas").length;
-  const fw=DATA.filter(r=>r.instrument_group==="Frameworks and agreements"&&r.instrument!=="bloc_membership"&&r.country_group!=="Multiple or regional"&&r.country_group!=="Caribbean (multiple)").length;
+  const ven=DATA.filter(r=>r.country_group==="Venezuela");
+  const fw=DATA.filter(r=>r.instrument_group==="Frameworks and agreements"&&r.instrument!=="bloc_membership"&&isC(r)).length;
+  const nC=new Set(DATA.filter(isC).map(r=>r.country_group)).size;
   const pct=(a,b)=>Math.round(a/b*100)+"%";
-  document.getElementById("intro").innerHTML=`<p>The accompanying brief, <i>Anti-Global Green New Deal: The Donroe Doctrine in Latin America</i> (December 2026), argues that the administration uses the tools of a Global Green New Deal and points them at the opposite goal: public capital, cross-border industrial policy and minerals partnerships steer Latin American resources toward US defense supply chains and fossil fuel exports rather than decarbonization and local development.</p>
-  <div class="gg"><div class="h">Global Green New Deal</div><div class="h">Donroe Doctrine</div>
-  <div>Public capital crowds in private investment</div><div>Kept, but the money secures defense offtake and gas exports</div>
-  <div>Industrial policy coordinated across borders</div><div>Kept in form; coordination runs through bilateral frameworks, sanctions licenses and tariff threats rather than shared rules</div>
-  <div>A development bargain that leaves value and jobs in the producing country</div><div class="inv">Inverted: inputs are secured upstream and higher-value processing is placed in the United States</div></div>
-  <p><b>What characterizes it in the data</b></p>
-  <div class="tiles">
-  <div class="tile"><div class="k">Defense-led money</div><b>${pct(def,ft)}</b><span>of firm US project finance (${money(def)} of ${money(ft)}) comes from the Department of War and the Defense Logistics Agency.</span></div>
-  <div class="tile"><div class="k">One mine</div><b>${pct(sv,ft)}</b><span>of firm finance (${money(sv)}) sits in a single Brazilian rare earths mine, Serra Verde.</span></div>
-  <div class="tile"><div class="k">Options, not capital</div><b>${money(nb)}</b><span>in nonbinding EXIM letters and term sheets, plus a ${money(ceil)} framework ceiling and ${un} stakes with no disclosed amount, against ${money(ft)} firm.</span></div>
-  <div class="tile"><div class="k">Coercion at the core</div><b>${coer} of ${DATA.length}</b><span>actions are sanctions, licenses, interdictions, tariffs or pressure. Oil and gas is the largest chain, with ${og} actions.</span></div>
-  <div class="tile"><div class="k">Hub and spokes</div><b>${fw}</b><span>bilateral frameworks and agreements. The Shield of the Americas has ${SHIELD.length} Latin American and Caribbean members; Mexico and Brazil are not among them.</span></div>
-  <div class="tile"><div class="k">Processing moves north</div><b>2 plants</b><span>US-financed alumina processing sits in the United States: Strategic Bauxite's fused alumina plant and Atlantic Alumina's Louisiana refinery.</span></div>
-  </div>
-  <p style="margin:10px 0 0;font-size:12px;color:var(--muted)">The framing is the brief's argument; every figure is computed from the verified actions on this page. Open a country for its own label from the brief, and see the Money and Value added lines on each finance card.</p>`;
+  const SRC=`<div class="src">Verified US government actions, January 2025 to December 2026. Every figure is computed from the actions on the map below.</div>`;
+  // projects
+  const proj={};fin.forEach(r=>{const k=/Serra Verde/.test(r.counterparty+r.title)?"Serra Verde, Brazil":/Bauxite/.test(r.title)?"Strategic Bauxite, Guyana":/Aclara/.test(r.title)?"Aclara, Brazil":"Ecuador illegal mining funds";proj[k]=(proj[k]||0)+(+r.amount_usd_m)});
+  const pmax=Math.max(...Object.values(proj));
+  const fund={};fin.forEach(r=>fund[r.funder]=(fund[r.funder]||0)+(+r.amount_usd_m));
+  const FC={"Defense (Department of War, DLA)":"#62512E","Development finance (DFC)":"#1f4e79","State Department":"#8BA5C6"};
+  const hb=(l,v,max,col,cls="")=>`<div class="hb"><span>${l}</span><span class="tr"><i class="${cls}" style="width:${Math.max(1.5,v/max*100)}%;background:${cls?"":col}"></i></span><span class="v">${money(v)}</span></div>`;
+  // instruments x chain
+  const IGs=Object.keys(IG);const byIG=IGs.map(g=>[g,ALL.map(c=>DATA.filter(r=>r.instrument_group===g&&r.chain_group===c).length)]);
+  const igmax=Math.max(...byIG.map(([g,a])=>a.reduce((x,y)=>x+y,0)));
+  const fr=Object.keys(FRAME).map(c=>[c,FRAME[c],DATA.filter(r=>r.country_group===c).length]).sort((a,b)=>b[2]-a[2]);
+  const S=[
+  `<section class="sec"><div><p class="eye">US POLICY IN LATIN AMERICA, 2025 TO 2026</p>
+   <h1>The <em>anti</em>-Global Green New Deal</h1>
+   <p class="lead">A Global Green New Deal would use public capital, coordinated industrial policy and a fair development bargain to decarbonize. In Latin America, the Trump administration has built the first two and pointed them at a different goal: minerals for US defense supply chains and fossil fuel exports.</p>
+   <p class="txt">This site records every verified US government action on the region's strategic value chains. Each action is one entry, described by four facts.</p>
+   <a class="go" href="#platform">Open the map &rarr;</a></div>
+   <div class="fig"><h4>One action, four facts</h4><div class="fs">What every entry records</div><div class="inner">
+   <div class="row4"><div class="l">WHO</div><div><b>A US federal body</b><span>Department of War, DFC, EXIM, OFAC, State, USTR, DOE and others</span></div></div>
+   <div class="row4"><div class="l">WITH WHAT</div><div><b>One of four instrument families</b><span>Finance; frameworks and agreements; sanctions and licenses; tariffs and pressure</span></div></div>
+   <div class="row4"><div class="l">IN WHICH CHAIN</div><div><b>Five value chains</b><span>Critical minerals, oil and gas, semiconductors and AI, clean energy, cross-cutting</span></div></div>
+   <div class="row4"><div class="l">WHERE</div><div><b>${nC} countries</b><span>Plus ${DATA.length-DATA.filter(isC).length} regional measures</span></div></div></div>
+   <div class="src">${DATA.length} verified actions, January 2025 to December 2026.</div></div></section>`,
+  `<section class="sec"><div><p class="eye">THE FRAMEWORK</p><h2>Two pillars kept, <em>one inverted</em></h2>
+   <p class="txt">The accompanying brief, <i>Anti-Global Green New Deal: The Donroe Doctrine in Latin America</i> (December 2026), compares the administration's toolkit with the three pillars of a Global Green New Deal.</p>
+   <p class="txt">Public money is mobilized and policy is coordinated across borders, but the development bargain is reversed: the United States secures inputs upstream and places the higher-value steps at home.</p></div>
+   <div class="fig"><h4>Global Green New Deal and Donroe Doctrine</h4><div class="fs">Pillar by pillar</div><div class="gg"><div class="h">Global Green New Deal</div><div class="h">Donroe Doctrine</div>
+   <div>Public capital crowds in private investment</div><div>Kept, but the money secures defense offtake and gas exports</div>
+   <div>Industrial policy coordinated across borders</div><div>Kept in form; coordination runs through bilateral frameworks, sanctions licenses and tariff threats rather than shared rules</div>
+   <div>A development bargain that leaves value and jobs in the producing country</div><div class="inv">Inverted: inputs are secured upstream and higher-value processing is placed in the United States</div></div>
+   <div class="src">Framework from the accompanying brief.</div></div></section>`,
+  `<section class="sec"><div><p class="eye">MONEY</p><h2>The Pentagon writes <em>the biggest checks</em></h2>
+   <p class="txt"><b>${pct(def,ft)}</b> of firm US project finance in the region, ${money(def)} of ${money(ft)}, comes from the Department of War and the Defense Logistics Agency rather than from the development finance agency.</p>
+   <p class="txt"><b>${pct(sv,ft)}</b> of it sits in a single privately held rare earths mine in Brazil, Serra Verde.</p>
+   <a class="go" href="#platform" data-sel="Brazil">See Brazil on the map &rarr;</a></div>
+   <div class="fig"><h4>Firm US project finance</h4><div class="fs">By project and by source, ${money(ft)} in total</div>
+   ${Object.entries(proj).sort((a,b)=>b[1]-a[1]).map(([k,v])=>hb(k,v,pmax,"#A63D00")).join("")}
+   <div style="height:12px"></div>
+   ${Object.entries(fund).sort((a,b)=>b[1]-a[1]).map(([k,v])=>hb(k.replace(" (Department of War, DLA)","").replace(" (DFC)",""),v,pmax,FC[k]||"#999")).join("")}
+   ${SRC}</div></section>`,
+  `<section class="sec"><div><p class="eye">COMMITMENT</p><h2>Options, <em>not capital</em></h2>
+   <p class="txt">The largest numbers are not commitments. EXIM's letters of interest and its term sheet for Argentina LNG total <b>${money(nb)}</b>, and its Argentina framework sets a ${money(ceil)} ceiling.</p>
+   <p class="txt">${un.length} deals carry no disclosed amount at all: ${un.map(r=>esc(r.title)).join("; ")}.</p>
+   <a class="go" href="#platform" data-sel="Argentina">See Argentina on the map &rarr;</a></div>
+   <div class="fig"><h4>Firm money and promises</h4><div class="fs">US government finance in the region by degree of commitment</div>
+   ${hb("Firm",ft,Math.max(ft,nb,ceil),"#1f4e79")}${hb("Nonbinding letters and term sheets",nb,Math.max(ft,nb,ceil),"","hatch")}${hb("Framework ceiling",ceil,Math.max(ft,nb,ceil),"","hatch")}
+   <div class="hb"><span>Amount not disclosed</span><span style="font-size:13px">${un.length} deals</span><span></span></div>
+   <div class="sk"><span><span class="dot" style="background:#1f4e79"></span> binding</span><span><span class="dot hatch"></span> nonbinding or ceiling</span></div>${SRC}</div></section>`,
+  `<section class="sec"><div><p class="eye">INSTRUMENTS</p><h2>Coercive <em>at the core</em></h2>
+   <p class="txt"><b>${coer} of ${DATA.length}</b> actions are sanctions, licenses, interdictions, tariffs or pressure. Oil and gas is the largest value chain, with ${og} actions.</p>
+   <p class="txt">Venezuela alone accounts for ${ven.length} actions, ${ven.filter(r=>r.chain_group==="Oil and gas").length} of them in oil and gas.</p>
+   <a class="go" href="#platform" data-sel="Venezuela">See Venezuela on the map &rarr;</a></div>
+   <div class="fig"><h4>Actions by instrument family</h4><div class="fs">Colored by value chain</div>
+   ${byIG.map(([g,a])=>`<div class="hb"><span>${g}</span><span class="tr">${a.map((n,i)=>n?`<i title="${ALL[i]}: ${n}" style="width:${n/igmax*100}%;background:${CH[ALL[i]]}"></i>`:"").join("")}</span><span class="v">${a.reduce((x,y)=>x+y,0)}</span></div>`).join("")}
+   <div class="sk">${ALL.map(c=>`<span><span class="dot" style="background:${CH[c]}"></span> ${c}</span>`).join("")}</div>${SRC}</div></section>`,
+  `<section class="sec"><div><p class="eye">ALLIANCES</p><h2>A hub with <em>bilateral spokes</em></h2>
+   <p class="txt"><b>${fw}</b> bilateral frameworks and agreements tie individual governments to Washington.</p>
+   <p class="txt">The Shield of the Americas, launched in March 2026, has ${SHIELD.length} Latin American and Caribbean members and added critical mineral supply chains in September. Mexico and Brazil, the region's two largest economies, are not members.</p>
+   <a class="go" href="#platform">Open the map &rarr;</a></div>
+   <div class="fig"><h4>Shield of the Americas members</h4><div class="fs">${SHIELD.length} Latin American and Caribbean members, September 2026</div>
+   <svg viewBox="0 0 600 640" style="max-height:460px">${GEO.map(g=>{const n=NAMEMAP[g.n]||g.n;const m=SHIELD.includes(n);const out=n==="Mexico"||n==="Brazil";return `<path d="${pathOf(g)}" fill="${m?"#046953":out?"#d9976b":"#dcd8d2"}" stroke="#fff" stroke-width=".6"><title>${n}</title></path>`}).join("")}</svg>
+   <div class="sk"><span><span class="dot" style="background:#046953"></span> Member</span><span><span class="dot" style="background:#d9976b"></span> Mexico and Brazil</span><span><span class="dot" style="background:#dcd8d2"></span> Other</span></div>
+   <div class="src">Membership from the Shield of the Americas declaration of September 22, 2026.</div></div></section>`,
+  `<section class="sec"><div><p class="eye">VALUE ADDED</p><h2>Processing <em>moves north</em></h2>
+   <p class="txt">Where US money reaches a Latin American mine, it secures the ore or an intermediate product. The higher-value step is financed in or for the United States.</p>
+   <a class="go" href="#platform" data-sel="Guyana">See Guyana on the map &rarr;</a></div>
+   <div class="fig"><h4>Where the value is added</h4><div class="fs">US-financed minerals projects with a recorded processing location</div><div class="inner"><ul class="fl">
+   ${DATA.filter(r=>r.value_added).map(r=>`<li><b>${esc(r.title)}</b>${esc(r.value_added)}</li>`).join("")}</ul></div>${SRC}</div></section>`,
+  `<section class="sec"><div><p class="eye">COUNTRIES</p><h2>One doctrine, <em>several bargains</em></h2>
+   <p class="txt">The brief gives each country a label for the kind of relationship the actions describe. Choose one to open it on the map.</p>
+   <a class="go" href="#platform">Open the map &rarr;</a></div>
+   <div class="fig"><h4>Country by country</h4><div class="fs">Labels from the accompanying brief; counts of verified actions</div><div class="inner"><ul class="fl">
+   ${fr.map(([c,f,n])=>`<li><button data-sel="${esc(c)}"><b>${esc(c)}: ${esc(f[0])} (${n})</b>${esc(f[1])}</button></li>`).join("")}</ul></div></div></section>`];
+  document.getElementById("story").innerHTML=S.join("");
+  document.getElementById("story").addEventListener("click",e=>{const t=e.target.closest("[data-sel]");if(!t)return;e.preventDefault();select(t.dataset.sel);document.getElementById("platform").scrollIntoView({behavior:"smooth"})});
 }
 document.getElementById("shield").onchange=e=>{showShield=e.target.checked;draw()};
 intro();controls();draw();renderPanel();
